@@ -29,6 +29,10 @@
 - [2.9](https://github.com/Joveful/kubernetes-ex/tree/2.9/the_project)
 - [2.10](https://github.com/Joveful/kubernetes-ex/tree/2.10/the_project)
 
+## Chapter 3
+
+- [3.1](https://github.com/Joveful/kubernetes-ex/tree/3.1/log_output)
+
 ## Setup
 
 The cluster can be set up with
