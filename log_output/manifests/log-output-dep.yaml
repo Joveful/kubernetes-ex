@@ -22,12 +22,12 @@ spec:
             name: log-output-configmap
       containers:
         - name: log-output
-          image: joveful/log-writer1
+          image: joveful/log-writer1:gke-amd64-1
           volumeMounts:
           - name: shared-image
             mountPath: /usr/src/app/files
         - name: log-server
-          image: joveful/log-server5
+          image: joveful/log-server5:gke-amd64-1
           env:
           - name: MESSAGE
             valueFrom:
