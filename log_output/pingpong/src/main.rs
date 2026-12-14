@@ -1,6 +1,20 @@
 use actix_web::{App, HttpResponse, HttpServer, Responder, get, web};
 use sqlx::{PgPool, postgres::PgPoolOptions};
 
+#[get("/")]
+async fn health(pool: web::Data<PgPool>) -> impl Responder {
+    match sqlx::query_scalar::<_, i32>("SELECT 1")
+        .fetch_one(pool.get_ref())
+        .await
+    {
+        Ok(_) => HttpResponse::Ok().finish(),
+        Err(error) => {
+            eprintln!("health check failed: {error}");
+            HttpResponse::ServiceUnavailable().finish()
+        }
+    }
+}
+
 #[get("/pingpong")]
 async fn pong(pool: web::Data<PgPool>) -> impl Responder {
     match sqlx::query_scalar::<_, i64>(
@@ -60,6 +74,7 @@ async fn main() -> std::io::Result<()> {
     HttpServer::new(move || {
         App::new()
             .app_data(web::Data::new(pool.clone()))
+            .service(health)
             .service(pong)
             .service(pings)
     })
