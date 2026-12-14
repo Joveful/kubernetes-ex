@@ -15,3 +15,5 @@ With the k3s cluster set as per the course material, the apps are available from
 ### GKE cluster
 
 Deploying pingpong and log output to a GKE cluster by applying every manifest except `persistentvolume.yaml` and `busybox.yaml`.
+
+The GKE HTTPRoute rewrites `/pingpong` to `/` before forwarding to the pingpong app.
