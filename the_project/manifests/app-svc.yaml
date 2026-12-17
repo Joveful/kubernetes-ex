@@ -4,7 +4,7 @@ metadata:
   name: todoapp-svc
   namespace: project
 spec:
-  type: ClusterIP
+  type: NodePort
   selector:
     app: todoapp
   ports:
