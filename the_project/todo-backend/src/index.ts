@@ -81,6 +81,8 @@ export async function createPostgresStore(): Promise<TodoStore> {
 export function createApp(store: TodoStore = createMemoryStore()) {
   const app = new Hono()
 
+  app.get('/healthz', (c) => c.json({ status: 'ok' }))
+
   app.use('/todos', async (c, next) => {
     console.log(`${c.req.method} ${c.req.path}`)
 

@@ -3,6 +3,14 @@ import assert from 'node:assert/strict'
 
 import { createApp } from './index.js'
 
+test('GET /healthz returns a healthy response', async () => {
+  const app = createApp()
+  const response = await app.request('http://localhost/healthz')
+
+  assert.equal(response.status, 200)
+  assert.deepEqual(await response.json(), { status: 'ok' })
+})
+
 test('GET /todos returns the stored list', async () => {
   const app = createApp()
   const response = await app.request('http://localhost/todos')
