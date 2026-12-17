@@ -27,9 +27,19 @@ app.get('/', async (c) => {
       </head>
       <body>
         <main id="root"></main>
+        <script src="/config.js"></script>
         <script type="module" src="/app.js"></script>
       </body>
     </html>`)
+})
+
+app.get('/config.js', (c) => {
+  const config = JSON.stringify({ apiUrl: process.env.API_URL || '/todos' })
+
+  return c.body(`window.__TODO_APP_CONFIG__ = ${config};`, 200, {
+    'Content-Type': 'text/javascript; charset=UTF-8',
+    'Cache-Control': 'no-store'
+  })
 })
 
 app.get('/app.js', async (c) => {

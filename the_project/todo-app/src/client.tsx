@@ -6,7 +6,15 @@ type Todo = {
   title: string
 }
 
-const API_URL = process.env.API_URL || "http://localhost:8081/thiswillfail"
+declare global {
+  interface Window {
+    __TODO_APP_CONFIG__: {
+      apiUrl: string
+    }
+  }
+}
+
+const API_URL = window.__TODO_APP_CONFIG__.apiUrl
 
 function TodoApp() {
   const [todo, setTodo] = useState('')
