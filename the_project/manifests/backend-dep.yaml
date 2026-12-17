@@ -9,7 +9,7 @@ data:
   PGPORT: "5432"
   PGDATABASE: todos
   PGUSER: postgres
-  PGPASSWORD: postgres
+  PGPASSWORD: postgres # should be a secret, but doesn't matter here.
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -27,8 +27,17 @@ spec:
         app: todobackend
     spec:
       containers:
-        - name: todoapp
-          image: joveful/todo-backend2
+        - name: todobackend
+          image: joveful/todo-backend3
+          ports:
+            - name: http
+              containerPort: 4000
           envFrom:
           - configMapRef:
               name: todo-backend-config
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
