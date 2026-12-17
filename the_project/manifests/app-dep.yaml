@@ -19,7 +19,7 @@ spec:
             claimName: image-claim
       containers:
         - name: todoapp
-          image: joveful/todo-app5
+          image: joveful/todo-app4
           volumeMounts:
             - name: shared-image
               mountPath: /app/data
@@ -27,4 +27,4 @@ spec:
           - name: PORT
             value: "3000"
           - name: API_URL
-            value: "/todos"
+            value: "http://localhost:8081/todos"
