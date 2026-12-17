@@ -34,6 +34,8 @@
 - [3.1](https://github.com/Joveful/kubernetes-ex/tree/3.1/log_output)
 - [3.2](https://github.com/Joveful/kubernetes-ex/tree/3.2/log_output)
 - [3.3](https://github.com/Joveful/kubernetes-ex/tree/3.3/log_output)
+- [3.4](https://github.com/Joveful/kubernetes-ex/tree/3.4/log_output)
+- [3.5](https://github.com/Joveful/kubernetes-ex/tree/3.5/the_project)
 
 ## Setup
 
