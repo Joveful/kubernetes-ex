@@ -71,6 +71,7 @@ jobs:
 
       - name: Deploy
         run: |-
+          cd the_project
           kustomize edit set image PROJECT/APP_IMAGE=$IMAGE_TAG_APP
           kustomize edit set image PROJECT/BACKEND_IMAGE=$IMAGE_TAG_BACKEND
           kustomize build . | kubectl apply -f -
