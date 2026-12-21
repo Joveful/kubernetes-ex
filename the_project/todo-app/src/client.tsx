@@ -85,7 +85,7 @@ function TodoApp() {
     <section className="todo-app">
       <header className="hero">
         <div className="hero-copy">
-          <p className="eyebrow">A little room for what matters</p>
+          <p className="eyebrow">Why do LLM models like these subheaders?</p>
           <h1>Todo app</h1>
         </div>
         <img className="hero-image" src="/image" alt="Random image" />
