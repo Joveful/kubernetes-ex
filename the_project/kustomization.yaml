@@ -10,3 +10,9 @@ resources:
   - manifests/backend-svc.yaml
   - manifests/app-svc.yaml
   - manifests/todo-cronjob.yaml
+
+images:
+  - name: PROJECT/APP_IMAGE
+    newName: joveful/todo-app5
+  - name: PROJECT/BACKEND_IMAGE
+    newName: joveful/todo-backend3

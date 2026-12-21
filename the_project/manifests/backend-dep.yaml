@@ -14,21 +14,21 @@ data:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: todobackend-dep
+  name: todo-backend-dep
   namespace: project
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: todobackend
+      app: todo-backend
   template:
     metadata:
       labels:
-        app: todobackend
+        app: todo-backend
     spec:
       containers:
-        - name: todobackend
-          image: joveful/todo-backend3
+        - name: todo-backend
+          image: PROJECT/BACKEND_IMAGE
           ports:
             - name: http
               containerPort: 4000

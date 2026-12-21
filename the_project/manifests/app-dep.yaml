@@ -1,25 +1,25 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: todoapp-dep
+  name: todo-app-dep
   namespace: project
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: todoapp
+      app: todo-app
   template:
     metadata:
       labels:
-        app: todoapp
+        app: todo-app
     spec:
       volumes:
         - name: shared-image
           persistentVolumeClaim:
             claimName: image-claim
       containers:
-        - name: todoapp
-          image: joveful/todo-app5
+        - name: todo-app
+          image: PROJECT/APP_IMAGE
           volumeMounts:
             - name: shared-image
               mountPath: /app/data

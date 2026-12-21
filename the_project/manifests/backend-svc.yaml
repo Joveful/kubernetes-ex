@@ -8,7 +8,7 @@ metadata:
 spec:
   type: NodePort
   selector:
-    app: todobackend
+    app: todo-backend
   ports:
     - port: 3457
       protocol: TCP
