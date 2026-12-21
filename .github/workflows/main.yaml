@@ -63,7 +63,7 @@ jobs:
       - name: Build backend image
         run: docker build --tag $IMAGE_TAG_BACKEND ./the_project/todo-backend
 
-      - name: Publish
+      - name: Publish app image
         run: docker push $IMAGE_TAG_APP
       - name: Publish backend image
         run: docker push $IMAGE_TAG_BACKEND
@@ -74,11 +74,18 @@ jobs:
       - name: Deploy
         run: |-
           cd the_project
-          kubectl create namespace ${GITHUB_REF#refs/heads/} || true
-          kubectl config set-context --current --namespace=${GITHUB_REF#refs/heads/}
-          kustomize edit set namespace ${GITHUB_REF#refs/heads/}
+          branch_name=${GITHUB_REF#refs/heads/}
+          if [[ "$branch_name" == "main"]]; then
+            namespace="project"
+          else
+            namespace=$branch_name
+          fi
+
+          kubectl create namespace $namespace || true
+          kubectl config set-context --current --namespace=$namespace
+          kustomize edit set namespace $namespace
           kustomize edit set image PROJECT/APP_IMAGE=$IMAGE_TAG_APP
           kustomize edit set image PROJECT/BACKEND_IMAGE=$IMAGE_TAG_BACKEND
           kustomize build . | kubectl apply -f -
-          kubectl -n ${GITHUB_REF#refs/heads/} rollout status deployment $SERVICE
+          kubectl -n $namespace rollout status deployment $SERVICE
           kubectl get services -o wide
