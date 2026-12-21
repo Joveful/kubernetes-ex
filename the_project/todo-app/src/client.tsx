@@ -87,7 +87,6 @@ function TodoApp() {
         <div className="hero-copy">
           <p className="eyebrow">A little room for what matters</p>
           <h1>Todo app</h1>
-          <p className="intro">Keep today&apos;s loose ends close, clear, and moving.</p>
         </div>
         <img className="hero-image" src="/image" alt="Random image" />
       </header>
