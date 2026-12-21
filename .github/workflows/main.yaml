@@ -50,8 +50,10 @@ jobs:
 
       - name : 'Form the image name'
         run: |- 
-          echo "IMAGE_TAG_APP=$REGISTRY/$PROJECT_ID/$REPOSITORY/$APP_IMAGE:$BRANCH-$GITHUB_SHA" >> $GITHUB_APP_ENV
-          echo "IMAGE_TAG_BACKEND=$REGISTRY/$PROJECT_ID/$REPOSITORY/$BACKEND_IMAGE:$BRANCH-$GITHUB_SHA" >> $GITHUB_BACKEND_ENV
+          {
+            echo "IMAGE_TAG_APP=$REGISTRY/$PROJECT_ID/$REPOSITORY/$APP_IMAGE:$BRANCH-$GITHUB_SHA" 
+            echo "IMAGE_TAG_BACKEND=$REGISTRY/$PROJECT_ID/$REPOSITORY/$BACKEND_IMAGE:$BRANCH-$GITHUB_SHA"
+          } >> $GITHUB_ENV
 
       - name: Build app image
         run: docker build --tag $IMAGE_TAG_APP ./the_project/todo-app
