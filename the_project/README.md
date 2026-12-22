@@ -18,3 +18,5 @@ With `kubectl` configured for GKE, the app can be deployed using the `kustomizat
 ```sh
 kubectl apply -k .
 ```
+
+The GitHub Actions workflow deploys each branch to a namespace named after the branch (the `main` branch uses `project`). Deleting a non-main branch deletes its namespace; the `project` namespace is not deleted by this workflow.
