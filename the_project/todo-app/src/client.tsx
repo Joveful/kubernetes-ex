@@ -92,7 +92,7 @@ function TodoApp() {
       </header>
       <div className="todo-panel">
         <form className="todo-form" onSubmit={addTodo}>
-          <label htmlFor="todo-input">Add a todo</label>
+          <label htmlFor="todo-input">Add a test</label>
           <div className="input-row">
             <input
               id="todo-input"
