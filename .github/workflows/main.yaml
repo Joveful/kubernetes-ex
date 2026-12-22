@@ -23,6 +23,7 @@ env:
 
 jobs:
   build-publish-deploy:
+    if: github.event.ref_type != 'tag'
     name: Build, Publish and Deploy
     runs-on: ubuntu-latest
     environment: GKE_PROJECT
